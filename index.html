@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Trebuchet MS',sans-serif;
+background:linear-gradient(to bottom right,#ffd6e7,#fff5f8);
+text-align:center;
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+h1{
+color:#ff4f8b;
+font-size:36px;
+}
+
+.container{
+margin-top:15%;
+padding-bottom:100px;
+}
+
+button{
+padding:12px 26px;
+font-size:18px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+margin:15px;
+transition:0.3s;
+}
+
+.yes{
+background:#ff6fa5;
+color:white;
+}
+
+.no{
+background:white;
+color:#ff4f8b;
+border:2px solid #ff6fa5;
+position:absolute;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#message{
+display:none;
+font-size:22px;
+color:#c83c75;
+margin-top:20px;
+width:80%;
+margin-left:auto;
+margin-right:auto;
+line-height:1.6;
+word-wrap:break-word;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+color:#ff6fa5;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+/* PASSWORD SCREEN */
+
+#passwordScreen{
+position:absolute;
+width:100%;
+height:100%;
+background:#fff5f8;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:1px solid #ff6fa5;
+margin:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="passwordScreen">
+
+<h2>Enter Password 💗</h2>
+
+<input type="password" id="passwordInput" placeholder="Password">
+
+<button onclick="checkPassword()">Enter</button>
+
+</div>
+
+<div class="container" id="mainContent" style="display:none;">
+
+<h1>Are you ready to be mhatara with me? 💗</h1>
+
+<button class="yes" onclick="sayYes()">Obviously Yes 💖</button>
+
+<button class="no" id="noBtn">Try Saying No 😏</button>
+
+<div id="message">
+I guess its time to be mhatara now 🥰🫶
+Firstly, Yeah, it started with one sip, but for me it started with the sunflower.The sunflower theory took my heart. And of course, a sunflower for my sunshine. 🫶
+I want us to be like this theory. I want to be there for you in your ups and downs. I want to be your light in the darkest room.
+Its always so special and unexpected of us being together, like since the day we met to till now its always unexpected,the meets (unplanned yet unexpected), the coincidental matching outfits  damnnn thatssss cuteeeee 😭 💗 
+This felt soo unreal😭😭
+Everytime when we are together its so special for me even if we are just sitting quietly but what matters is we are together 😌🫶
+Around you it feels so safe comforting n peaceful like how real home feels.🥹❤️
+For me you are becoming my home , a place to whom i can run to without having fear of being judged.
+My "jaude" seems like i dont care or something but its not 
+I want to let you know each n everthing and working on it  
+i may not say it always but u are a part of my life,my habit ,my routine without you it will be incomplete. 
+With you, it feels calmness in full of chaos 
+Watching you laugh or smile can simply make me blush like an idoitt😭🫶
+The way you understand what i need exactly at the right moments 🫡 even though its not that easy but you made it look easier. 🥹
+If anything happens any small inconvenience i am likee aaaryyyy pahijeee , aary hai aary te aary bina majha divs jat nhiyee 😂❤️ 
+And talking about luck then this time i am luckyy bcz u are with me 
+And yeah ofcourse not tolerating a single girl beside you or talking youu!!!!!
+I still can't believe we got so close in less time. 
+It's been only few months we met but can't think a day or hour without you. 
+Everything is soo beautiful 😭😭 
+I want to miss my 64 buses ( all 4yrs) just to spend few more mins with you even after spending a whole dayyy!!! 
+Chocolate icecream is more sweeter when eating with you so
+I want my Chocolate icecream to taste more sweeter for life time.
+I want many more csn trips with you. 
+Being pampered by you is cute but I want to pamper youu 
+I want to do all the things that you deserve.
+I want to love you the way u haven't thought about 
+I want us to be together 
+From today till we become cute  
+mhatara-mhatari together 🥹💗  
+I choose you forever. 🫂❤️
+</div>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+var password=document.getElementById("passwordInput").value;
+
+if(password==="one sip"){
+
+document.getElementById("passwordScreen").style.display="none";
+
+document.getElementById("mainContent").style.display="block";
+
+}
+else{
+
+alert("Wrong password 😏 Try again");
+
+}
+
+}
+
+const noBtn=document.getElementById("noBtn");
+
+function moveButton(){
+
+const x=Math.random()*window.innerWidth*0.8;
+const y=Math.random()*window.innerHeight*0.8;
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+function sayYes(){
+
+document.getElementById("message").style.display="block";
+createHearts();
+
+}
+
+function createHearts(){
+
+setInterval(function(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💗";
+
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top=window.innerHeight+"px";
+heart.style.fontSize=(Math.random()*20+20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
